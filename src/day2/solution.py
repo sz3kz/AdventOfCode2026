@@ -41,7 +41,7 @@ def rearrange(action2count: dict):
             program.append(action)
     return ''.join(program)
 
-def solution1():
+def solution1(input: str):
     tests: dict = {
             "roygbv": 11, 
             "vbgyor": 30, 
@@ -52,32 +52,25 @@ def solution1():
         assert distance == tests[program], \
             f"(-) \"{program}\" returned {distance}, should've {tests[program]}"
 
-    with open("inputs/2.txt", "r") as file:
-        program = file.read()
+    program = input
     distance = calculate_distance(program)
-    print(f"Distance: {distance}")
+    return distance
 
-def solution2():
-    with open("inputs/2.txt", "r") as file:
-        program = file.read()
-    print(f"Program: \"{program}\"")
+def solution2(input: str):
     tests: dict = {
             "vrvbvg": 33,
             "groovyyoyo": 55,
             "roygbvroygbvroygbv": 103
     }
     for program in tests.keys():
-        print(f"Program: \"{program}\"")
         action2count = count_actions(program)
         new_program = rearrange(action2count)
-        print(f"New program: {new_program}")
         distance = calculate_distance(new_program)
         assert distance == tests[program], \
             f"(-) \"{program}\" returned {distance}, should've {tests[program]}"
 
-    #with open("inputs/2.txt", "r") as file:
-    #    program = file.read()
-    #action2count = count_actions(program)
-    #new_program = rearrange(action2count)
-    #distance = calculate_distance(new_program)
-    #print(f"Distance: {distance}")
+    program = input
+    action2count = count_actions(program)
+    new_program = rearrange(action2count)
+    distance = calculate_distance(new_program)
+    return distance
